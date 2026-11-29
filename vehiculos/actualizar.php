@@ -1,0 +1,40 @@
+
+<?php
+require_once "../config/conexion.php";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+    $id_cliente = filter_input(INPUT_POST, "id_cliente", FILTER_VALIDATE_INT);
+    $placa = strtoupper(trim($_POST["placa"] ?? ""));
+    $marca = trim($_POST["marca"] ?? "");
+    $modelo = trim($_POST["modelo"] ?? "");
+    $año = trim($_POST["año"] ?? "");
+
+    if (!$id || !$id_cliente || $placa === "" ||
+        $marca === "" || $modelo === "") {
+        die("Completa todos los campos obligatorios.");
+    }
+
+    $año = $año === "" ? null : (int)$año;
+
+    $sql = "UPDATE vehiculos
+            SET id_cliente = ?, placa = ?, marca = ?,
+                modelo = ?, año = ?
+            WHERE id_vehiculos = ?";
+
+    try {
+        $stmt = $conexion->prepare($sql);
+        $stmt->execute([
+            $id_cliente, $placa, $marca, $modelo, $año, $id
+        ]);
+
+        header("Location: index.php");
+        exit;
+    } catch (PDOException $e) {
+        die("Error al actualizar vehículo: " . $e->getMessage());
+    }
+}
+
+header("Location: index.php");
+exit;
+?>

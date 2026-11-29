@@ -1,0 +1,158 @@
+
+/* CONFIGURACION GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #333;
+}
+
+/* ENCABEZADO */
+header {
+    background: #172b4d;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+/* CONTENIDO */
+main {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+main h2 {
+    color: #172b4d;
+    margin-bottom: 18px;
+    margin-top: 20px;
+}
+
+/* FORMULARIOS */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    flex: 1;
+    min-width: 180px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* BOTONES */
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* BOTON ELIMINAR */
+form[action="eliminar.php"] button {
+    background: #dc2626;
+}
+
+form[action="eliminar.php"] button:hover {
+    background: #b91c1c;
+}
+
+/* TABLA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+th {
+    background: #172b4d;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+/* BOTON EDITAR */
+td a {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+td a:hover {
+    background: #1d4ed8;
+}
+
+/* FORMULARIO ELIMINAR EN LA TABLA */
+td form {
+    display: inline;
+    margin: 0;
+}
+
+/* ENLACES */
+main a:not(td a) {
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+main a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    main {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
