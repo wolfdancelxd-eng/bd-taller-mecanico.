@@ -21,7 +21,6 @@ $sqlClientes = "SELECT id_cliente, nombres, apellidos
                 FROM clientes ORDER BY nombres";
 $clientes = $conexion->query($sqlClientes)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -41,32 +40,32 @@ $clientes = $conexion->query($sqlClientes)->fetchAll();
 
     <form action="actualizar.php" method="POST">
         <input type="hidden" name="id"
-               value="<?= htmlspecialchars($vehiculo['id_vehiculos']) ?>">
+               value="<?= htmlspecialchars((string)($vehiculo['id_vehiculos'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 
         <select name="id_cliente" required>
             <option value="">Seleccionar cliente</option>
             <?php foreach ($clientes as $cliente): ?>
-                <option value="<?= $cliente['id_cliente'] ?>"
+                <option value="<?= (int)$cliente['id_cliente'] ?>"
                     <?= $cliente['id_cliente'] == $vehiculo['id_cliente'] ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($cliente['nombres'] . " " . $cliente['apellidos']) ?>
+                    <?= htmlspecialchars((string)($cliente['nombres'] . " " . $cliente['apellidos']), ENT_QUOTES, 'UTF-8') ?>
                 </option>
             <?php endforeach; ?>
         </select>
 
         <input type="text" name="placa"
-               value="<?= htmlspecialchars($vehiculo['placa']) ?>"
+               value="<?= htmlspecialchars((string)($vehiculo['placa'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Placa" maxlength="10" required>
 
         <input type="text" name="marca"
-               value="<?= htmlspecialchars($vehiculo['marca']) ?>"
+               value="<?= htmlspecialchars((string)($vehiculo['marca'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Marca" maxlength="50" required>
 
         <input type="text" name="modelo"
-               value="<?= htmlspecialchars($vehiculo['modelo']) ?>"
+               value="<?= htmlspecialchars((string)($vehiculo['modelo'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Modelo" maxlength="60" required>
 
         <input type="number" name="año"
-               value="<?= htmlspecialchars($vehiculo['año'] ?? '') ?>"
+               value="<?= htmlspecialchars((string)($vehiculo['año'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Año" min="1900" max="2100">
 
         <button type="submit">Actualizar vehículo</button>
