@@ -1,7 +1,10 @@
 FROM php:8.2-apache
 
-# Instalar extensión pdo_mysql para conexión con MySQL / TiDB Cloud
-RUN docker-php-ext-install pdo_mysql
+# Instalar ca-certificates (para SSL de TiDB Cloud) y extensión pdo_mysql
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && docker-php-ext-install pdo_mysql \
+    && rm -rf /var/lib/apt/lists/*
 
 # Habilitar mod_rewrite de Apache y definir ServerName
 RUN a2enmod rewrite \
