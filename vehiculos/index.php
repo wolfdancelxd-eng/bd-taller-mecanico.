@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -15,7 +14,6 @@ $sql = "SELECT v.*, c.nombres, c.apellidos
 
 $vehiculos = $conexion->query($sql)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -40,8 +38,8 @@ $vehiculos = $conexion->query($sql)->fetchAll();
             <option value="">Seleccionar cliente</option>
 
             <?php foreach ($clientes as $cliente): ?>
-                <option value="<?= $cliente['id_cliente'] ?>">
-                    <?= htmlspecialchars($cliente['nombres'] . " " . $cliente['apellidos']) ?>
+                <option value="<?= (int)$cliente['id_cliente'] ?>">
+                    <?= htmlspecialchars((string)($cliente['nombres'] . " " . $cliente['apellidos']), ENT_QUOTES, 'UTF-8') ?>
                 </option>
             <?php endforeach; ?>
         </select>
@@ -77,15 +75,15 @@ $vehiculos = $conexion->query($sql)->fetchAll();
 
         <?php foreach ($vehiculos as $vehiculo): ?>
         <tr>
-            <td><?= htmlspecialchars($vehiculo['id_vehiculos']) ?></td>
-            <td><?= htmlspecialchars($vehiculo['nombres'] . " " . $vehiculo['apellidos']) ?></td>
-            <td><?= htmlspecialchars($vehiculo['placa']) ?></td>
-            <td><?= htmlspecialchars($vehiculo['marca']) ?></td>
-            <td><?= htmlspecialchars($vehiculo['modelo']) ?></td>
-            <td><?= htmlspecialchars($vehiculo['año'] ?? '') ?></td>
+            <td><?= htmlspecialchars((string)($vehiculo['id_vehiculos'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($vehiculo['nombres'] . " " . $vehiculo['apellidos']), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($vehiculo['placa'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($vehiculo['marca'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($vehiculo['modelo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($vehiculo['año'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
             <td>
-                <a href="editar.php?id=<?= $vehiculo['id_vehiculos'] ?>">
+                <a href="editar.php?id=<?= (int)$vehiculo['id_vehiculos'] ?>">
                     Editar
                 </a>
 
@@ -93,7 +91,7 @@ $vehiculos = $conexion->query($sql)->fetchAll();
                       onsubmit="return confirm('¿Eliminar este vehículo?');">
 
                     <input type="hidden" name="id"
-                           value="<?= $vehiculo['id_vehiculos'] ?>">
+                           value="<?= (int)$vehiculo['id_vehiculos'] ?>">
 
                     <button type="submit">Eliminar</button>
                 </form>
