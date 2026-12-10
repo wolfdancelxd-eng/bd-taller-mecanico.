@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -6,7 +5,6 @@ require_once "../config/conexion.php";
 $sql = "SELECT * FROM repuestos ORDER BY id_repuestos DESC";
 $repuestos = $conexion->query($sql)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -56,16 +54,16 @@ $repuestos = $conexion->query($sql)->fetchAll();
 
         <?php foreach ($repuestos as $repuesto): ?>
         <tr>
-            <td><?= htmlspecialchars($repuesto['id_repuestos']) ?></td>
+            <td><?= htmlspecialchars((string)($repuesto['id_repuestos'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
-            <td><?= htmlspecialchars($repuesto['nombre']) ?></td>
+            <td><?= htmlspecialchars((string)($repuesto['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
-            <td>S/ <?= number_format((float)$repuesto['precio'], 2) ?></td>
+            <td>S/ <?= number_format((float)($repuesto['precio'] ?? 0), 2) ?></td>
 
-            <td><?= htmlspecialchars($repuesto['stock']) ?></td>
+            <td><?= htmlspecialchars((string)($repuesto['stock'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
             <td>
-                <a href="editar.php?id=<?= $repuesto['id_repuestos'] ?>">
+                <a href="editar.php?id=<?= (int)$repuesto['id_repuestos'] ?>">
                     Editar
                 </a>
 
@@ -73,7 +71,7 @@ $repuestos = $conexion->query($sql)->fetchAll();
                       onsubmit="return confirm('¿Eliminar este repuesto?');">
 
                     <input type="hidden" name="id"
-                           value="<?= $repuesto['id_repuestos'] ?>">
+                           value="<?= (int)$repuesto['id_repuestos'] ?>">
 
                     <button type="submit">Eliminar</button>
                 </form>
