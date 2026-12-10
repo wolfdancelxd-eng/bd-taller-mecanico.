@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -21,8 +20,11 @@ if (!$orden) {
 $sqlVehiculos = "SELECT id_vehiculos, placa, marca, modelo
                  FROM vehiculos ORDER BY placa";
 $vehiculos = $conexion->query($sqlVehiculos)->fetchAll();
-?>
 
+$fechaFormateada = !empty($orden['fecha'])
+    ? date('Y-m-d\TH:i', strtotime((string)$orden['fecha']))
+    : '';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -43,18 +45,18 @@ $vehiculos = $conexion->query($sqlVehiculos)->fetchAll();
     <form action="actualizar.php" method="POST">
 
         <input type="hidden" name="id"
-               value="<?= htmlspecialchars($orden['id_orden']) ?>">
+               value="<?= htmlspecialchars((string)($orden['id_orden'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 
         <select name="id_vehiculos" required>
             <option value="">Seleccionar vehículo</option>
 
             <?php foreach ($vehiculos as $vehiculo): ?>
-                <option value="<?= $vehiculo['id_vehiculos'] ?>"
+                <option value="<?= (int)$vehiculo['id_vehiculos'] ?>"
                     <?= $vehiculo['id_vehiculos'] == $orden['id_vehiculos'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars(
-                        $vehiculo['placa'] . " - " .
-                        $vehiculo['marca'] . " " .
-                        $vehiculo['modelo']
+                        (string)($vehiculo['placa'] . " - " . $vehiculo['marca'] . " " . $vehiculo['modelo']),
+                        ENT_QUOTES,
+                        'UTF-8'
                     ) ?>
                 </option>
             <?php endforeach; ?>
@@ -62,29 +64,29 @@ $vehiculos = $conexion->query($sqlVehiculos)->fetchAll();
 
         <label>Fecha del trabajo:</label>
         <input type="datetime-local" name="fecha"
-               value="<?= date('Y-m-d\TH:i', strtotime($orden['fecha'])) ?>"
+               value="<?= htmlspecialchars($fechaFormateada, ENT_QUOTES, 'UTF-8') ?>"
                required>
 
         <select name="estado" required>
             <option value="Pendiente"
-                <?= $orden['estado'] == 'Pendiente' ? 'selected' : '' ?>>
+                <?= ($orden['estado'] ?? '') == 'Pendiente' ? 'selected' : '' ?>>
                 Pendiente
             </option>
 
             <option value="En proceso"
-                <?= $orden['estado'] == 'En proceso' ? 'selected' : '' ?>>
+                <?= ($orden['estado'] ?? '') == 'En proceso' ? 'selected' : '' ?>>
                 En proceso
             </option>
 
             <option value="Finalizada"
-                <?= $orden['estado'] == 'Finalizada' ? 'selected' : '' ?>>
+                <?= ($orden['estado'] ?? '') == 'Finalizada' ? 'selected' : '' ?>>
                 Finalizada
             </option>
         </select>
 
         <textarea name="descripcion"
                   placeholder="Descripción del trabajo"
-                  maxlength="250"><?= htmlspecialchars($orden['descripcion'] ?? '') ?></textarea>
+                  maxlength="250"><?= htmlspecialchars((string)($orden['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
 
         <button type="submit">Actualizar orden</button>
     </form>
