@@ -1,5 +1,5 @@
-
 <?php
+ob_start();
 require_once "../config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -19,10 +19,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
 
     } catch (PDOException $e) {
-        die("No se puede eliminar esta orden porque puede tener pagos relacionados.");
+        error_log("Error al eliminar orden de trabajo: " . $e->getMessage());
+        http_response_code(409);
+        die("No se puede eliminar esta orden porque puede tener pagos o detalles relacionados.");
     }
 }
 
 header("Location: index.php");
 exit;
-?>
