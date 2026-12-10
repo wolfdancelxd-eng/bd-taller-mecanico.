@@ -1,12 +1,12 @@
-
 <?php
+ob_start();
 require_once "../config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $nombre = trim($_POST["nombre"] ?? "");
-    $apellido = trim($_POST["apellido"] ?? "");
-    $telefono = trim($_POST["telefono"] ?? "");
+    $nombre       = trim($_POST["nombre"] ?? "");
+    $apellido     = trim($_POST["apellido"] ?? "");
+    $telefono     = trim($_POST["telefono"] ?? "");
     $especialidad = trim($_POST["especialidad"] ?? "");
 
     if ($nombre === "" || $apellido === "") {
@@ -30,10 +30,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
 
     } catch (PDOException $e) {
+        error_log("Error al registrar mecánico: " . $e->getMessage());
         die("Error al registrar mecánico: " . $e->getMessage());
     }
 }
 
 header("Location: index.php");
 exit;
-?>
