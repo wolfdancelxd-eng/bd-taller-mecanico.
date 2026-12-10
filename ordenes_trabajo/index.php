@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -16,7 +15,6 @@ $sql = "SELECT o.*, v.placa, v.marca, v.modelo
 
 $ordenes = $conexion->query($sql)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -41,11 +39,13 @@ $ordenes = $conexion->query($sql)->fetchAll();
             <option value="">Seleccionar vehículo</option>
 
             <?php foreach ($vehiculos as $vehiculo): ?>
-                <option value="<?= $vehiculo['id_vehiculos'] ?>">
+                <option value="<?= (int)$vehiculo['id_vehiculos'] ?>">
                     <?= htmlspecialchars(
-                        $vehiculo['placa'] . " - " .
+                        (string)($vehiculo['placa'] . " - " .
                         $vehiculo['marca'] . " " .
-                        $vehiculo['modelo']
+                        $vehiculo['modelo']),
+                        ENT_QUOTES,
+                        'UTF-8'
                     ) ?>
                 </option>
             <?php endforeach; ?>
@@ -83,24 +83,26 @@ $ordenes = $conexion->query($sql)->fetchAll();
 
         <?php foreach ($ordenes as $orden): ?>
         <tr>
-            <td><?= htmlspecialchars($orden['id_orden']) ?></td>
+            <td><?= htmlspecialchars((string)($orden['id_orden'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
             <td>
                 <?= htmlspecialchars(
-                    $orden['placa'] . " - " .
+                    (string)($orden['placa'] . " - " .
                     $orden['marca'] . " " .
-                    $orden['modelo']
+                    $orden['modelo']),
+                    ENT_QUOTES,
+                    'UTF-8'
                 ) ?>
             </td>
 
-            <td><?= htmlspecialchars($orden['fecha']) ?></td>
+            <td><?= htmlspecialchars((string)($orden['fecha'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
-            <td><?= htmlspecialchars($orden['estado']) ?></td>
+            <td><?= htmlspecialchars((string)($orden['estado'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
-            <td><?= htmlspecialchars($orden['descripcion'] ?? '') ?></td>
+            <td><?= htmlspecialchars((string)($orden['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
             <td>
-                <a href="editar.php?id=<?= $orden['id_orden'] ?>">
+                <a href="editar.php?id=<?= (int)$orden['id_orden'] ?>">
                     Editar
                 </a>
 
@@ -108,7 +110,7 @@ $ordenes = $conexion->query($sql)->fetchAll();
                       onsubmit="return confirm('¿Eliminar esta orden?');">
 
                     <input type="hidden" name="id"
-                           value="<?= $orden['id_orden'] ?>">
+                           value="<?= (int)$orden['id_orden'] ?>">
 
                     <button type="submit">Eliminar</button>
                 </form>
