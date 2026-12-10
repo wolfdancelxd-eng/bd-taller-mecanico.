@@ -31,6 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     } catch (PDOException $e) {
         error_log("Error al actualizar vehículo: " . $e->getMessage());
+        if (isset($e->errorInfo[1]) && $e->errorInfo[1] == 1062) {
+            die("Error: Ya existe otro vehículo registrado con esa placa.");
+        }
         die("Error al actualizar vehículo: " . $e->getMessage());
     }
 }
