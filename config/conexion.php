@@ -15,7 +15,8 @@ $options = [
 ];
 
 try {
-    $pdo = new PDO($dsn, $user, $pass, $options);
+    $conexion = new PDO($dsn, $user, $pass, $options);
+    $pdo = $conexion;
 } catch (PDOException $e) {
     error_log("Error BD: " . $e->getMessage());
     die("Error de conexión con la base de datos. Inténtalo más tarde.");
