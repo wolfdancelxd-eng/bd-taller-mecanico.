@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -20,7 +19,6 @@ $sql = "SELECT p.*, o.estado, v.placa
 
 $pagos = $conexion->query($sql)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -45,11 +43,13 @@ $pagos = $conexion->query($sql)->fetchAll();
             <option value="">Seleccionar orden de trabajo</option>
 
             <?php foreach ($ordenes as $orden): ?>
-                <option value="<?= $orden['id_orden'] ?>">
+                <option value="<?= (int)$orden['id_orden'] ?>">
                     <?= htmlspecialchars(
-                        "Orden #" . $orden['id_orden'] .
+                        (string)("Orden #" . $orden['id_orden'] .
                         " - Placa: " . $orden['placa'] .
-                        " - " . $orden['estado']
+                        " - " . $orden['estado']),
+                        ENT_QUOTES,
+                        'UTF-8'
                     ) ?>
                 </option>
             <?php endforeach; ?>
@@ -90,15 +90,15 @@ $pagos = $conexion->query($sql)->fetchAll();
 
         <?php foreach ($pagos as $pago): ?>
         <tr>
-            <td><?= htmlspecialchars($pago['id_pago']) ?></td>
-            <td><?= htmlspecialchars($pago['id_orden']) ?></td>
-            <td><?= htmlspecialchars($pago['placa']) ?></td>
-            <td><?= htmlspecialchars($pago['fecha_pago']) ?></td>
-            <td>S/ <?= number_format((float)$pago['monto'], 2) ?></td>
-            <td><?= htmlspecialchars($pago['metodo_pago']) ?></td>
+            <td><?= htmlspecialchars((string)($pago['id_pago'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($pago['id_orden'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($pago['placa'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($pago['fecha_pago'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td>S/ <?= number_format((float)($pago['monto'] ?? 0), 2) ?></td>
+            <td><?= htmlspecialchars((string)($pago['metodo_pago'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
 
             <td>
-                <a href="editar.php?id=<?= $pago['id_pago'] ?>">
+                <a href="editar.php?id=<?= (int)$pago['id_pago'] ?>">
                     Editar
                 </a>
 
@@ -106,7 +106,7 @@ $pagos = $conexion->query($sql)->fetchAll();
                       onsubmit="return confirm('¿Eliminar este pago?');">
 
                     <input type="hidden" name="id"
-                           value="<?= $pago['id_pago'] ?>">
+                           value="<?= (int)$pago['id_pago'] ?>">
 
                     <button type="submit">Eliminar</button>
                 </form>
