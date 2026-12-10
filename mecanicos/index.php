@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -6,7 +5,6 @@ require_once "../config/conexion.php";
 $sql = "SELECT * FROM mecanicos ORDER BY id_mecanico DESC";
 $mecanicos = $conexion->query($sql)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -54,18 +52,18 @@ $mecanicos = $conexion->query($sql)->fetchAll();
 
         <?php foreach ($mecanicos as $mecanico): ?>
         <tr>
-            <td><?= htmlspecialchars($mecanico['id_mecanico']) ?></td>
-            <td><?= htmlspecialchars($mecanico['nombre']) ?></td>
-            <td><?= htmlspecialchars($mecanico['apellido']) ?></td>
-            <td><?= htmlspecialchars($mecanico['telefono'] ?? '') ?></td>
-            <td><?= htmlspecialchars($mecanico['especialidad'] ?? '') ?></td>
+            <td><?= htmlspecialchars((string)($mecanico['id_mecanico'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($mecanico['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($mecanico['apellido'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($mecanico['telefono'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($mecanico['especialidad'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
             <td>
-                <a href="editar.php?id=<?= $mecanico['id_mecanico'] ?>">Editar</a>
+                <a href="editar.php?id=<?= (int)$mecanico['id_mecanico'] ?>">Editar</a>
 
                 <form action="eliminar.php" method="POST"
                       onsubmit="return confirm('¿Eliminar este mecánico?');">
                     <input type="hidden" name="id"
-                           value="<?= $mecanico['id_mecanico'] ?>">
+                           value="<?= (int)$mecanico['id_mecanico'] ?>">
                     <button type="submit">Eliminar</button>
                 </form>
             </td>
