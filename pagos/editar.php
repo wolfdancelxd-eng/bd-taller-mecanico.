@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -25,8 +24,11 @@ $sqlOrdenes = "SELECT o.id_orden, o.estado, v.placa
                ORDER BY o.id_orden DESC";
 
 $ordenes = $conexion->query($sqlOrdenes)->fetchAll();
-?>
 
+$fechaPagoFormateada = !empty($pago['fecha_pago'])
+    ? date('Y-m-d\TH:i', strtotime((string)$pago['fecha_pago']))
+    : '';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -47,16 +49,18 @@ $ordenes = $conexion->query($sqlOrdenes)->fetchAll();
     <form action="actualizar.php" method="POST">
 
         <input type="hidden" name="id"
-               value="<?= htmlspecialchars($pago['id_pago']) ?>">
+               value="<?= htmlspecialchars((string)($pago['id_pago'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 
         <select name="id_orden" required>
             <?php foreach ($ordenes as $orden): ?>
-                <option value="<?= $orden['id_orden'] ?>"
+                <option value="<?= (int)$orden['id_orden'] ?>"
                     <?= $orden['id_orden'] == $pago['id_orden'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars(
-                        "Orden #" . $orden['id_orden'] .
+                        (string)("Orden #" . $orden['id_orden'] .
                         " - Placa: " . $orden['placa'] .
-                        " - " . $orden['estado']
+                        " - " . $orden['estado']),
+                        ENT_QUOTES,
+                        'UTF-8'
                     ) ?>
                 </option>
             <?php endforeach; ?>
@@ -65,11 +69,11 @@ $ordenes = $conexion->query($sqlOrdenes)->fetchAll();
         <label>Fecha del pago:</label>
 
         <input type="datetime-local" name="fecha_pago"
-               value="<?= date('Y-m-d\TH:i', strtotime($pago['fecha_pago'])) ?>"
+               value="<?= htmlspecialchars($fechaPagoFormateada, ENT_QUOTES, 'UTF-8') ?>"
                required>
 
         <input type="number" name="monto"
-               value="<?= htmlspecialchars($pago['monto']) ?>"
+               value="<?= htmlspecialchars((string)($pago['monto'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Monto" min="0.01" step="0.01" required>
 
         <select name="metodo_pago" required>
@@ -79,9 +83,9 @@ $ordenes = $conexion->query($sqlOrdenes)->fetchAll();
             ];
             foreach ($metodos as $metodo):
             ?>
-                <option value="<?= $metodo ?>"
-                    <?= $pago['metodo_pago'] === $metodo ? 'selected' : '' ?>>
-                    <?= $metodo ?>
+                <option value="<?= htmlspecialchars($metodo, ENT_QUOTES, 'UTF-8') ?>"
+                    <?= ($pago['metodo_pago'] ?? '') === $metodo ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($metodo, ENT_QUOTES, 'UTF-8') ?>
                 </option>
             <?php endforeach; ?>
         </select>
