@@ -1,43 +1,39 @@
-
 <?php
+ob_start();
 require_once "../config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $id_cliente = filter_input(
-        INPUT_POST, "id_cliente", FILTER_VALIDATE_INT
-    );
+    $id_cliente = filter_input(INPUT_POST, "id_cliente", FILTER_VALIDATE_INT);
+    $placa      = strtoupper(trim($_POST["placa"] ?? ""));
+    $marca      = trim($_POST["marca"] ?? "");
+    $modelo     = trim($_POST["modelo"] ?? "");
+    $anio_raw   = trim($_POST["año"] ?? "");
 
-    $placa = strtoupper(trim($_POST["placa"] ?? ""));
-    $marca = trim($_POST["marca"] ?? "");
-    $modelo = trim($_POST["modelo"] ?? "");
-    $año = trim($_POST["año"] ?? "");
-
-    if (!$id_cliente || $placa === "" ||
-        $marca === "" || $modelo === "") {
+    if (!$id_cliente || $placa === "" || $marca === "" || $modelo === "") {
         die("Completa los campos obligatorios.");
     }
 
-    $año = $año === "" ? null : (int)$año;
+    $anio = $anio_raw === "" ? null : (int)$anio_raw;
 
     $sql = "INSERT INTO vehiculos
-            (id_cliente, placa, marca, modelo, año)
+            (id_cliente, placa, marca, modelo, `año`)
             VALUES (?, ?, ?, ?, ?)";
 
     try {
         $stmt = $conexion->prepare($sql);
         $stmt->execute([
-            $id_cliente, $placa, $marca, $modelo, $año
+            $id_cliente, $placa, $marca, $modelo, $anio
         ]);
 
         header("Location: index.php");
         exit;
 
     } catch (PDOException $e) {
-    die("ERROR DE BASE DE DATOS: " . $e->getMessage());
-}
+        error_log("Error al guardar vehículo: " . $e->getMessage());
+        die("ERROR DE BASE DE DATOS: " . $e->getMessage());
+    }
 }
 
 header("Location: index.php");
 exit;
-?>
