@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -18,7 +17,6 @@ if (!$repuesto) {
     die("Repuesto no encontrado.");
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,18 +37,18 @@ if (!$repuesto) {
     <form action="actualizar.php" method="POST">
 
         <input type="hidden" name="id"
-               value="<?= htmlspecialchars($repuesto['id_repuestos']) ?>">
+               value="<?= htmlspecialchars((string)($repuesto['id_repuestos'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 
         <input type="text" name="nombre"
-               value="<?= htmlspecialchars($repuesto['nombre']) ?>"
+               value="<?= htmlspecialchars((string)($repuesto['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Nombre" maxlength="100" required>
 
         <input type="number" name="precio"
-               value="<?= htmlspecialchars($repuesto['precio']) ?>"
+               value="<?= htmlspecialchars((string)($repuesto['precio'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Precio" min="0.01" step="0.01" required>
 
         <input type="number" name="stock"
-               value="<?= htmlspecialchars($repuesto['stock']) ?>"
+               value="<?= htmlspecialchars((string)($repuesto['stock'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Stock" min="0" step="1" required>
 
         <button type="submit">Actualizar repuesto</button>
