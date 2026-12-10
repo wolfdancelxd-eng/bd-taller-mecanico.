@@ -31,7 +31,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } catch (PDOException $e) {
         error_log("Error al guardar vehículo: " . $e->getMessage());
-        die("ERROR DE BASE DE DATOS: " . $e->getMessage());
+        if (isset($e->errorInfo[1]) && $e->errorInfo[1] == 1062) {
+            die("Error: Ya existe un vehículo registrado con esa placa.");
+        }
+        die("Error al guardar vehículo: " . $e->getMessage());
     }
 }
 
