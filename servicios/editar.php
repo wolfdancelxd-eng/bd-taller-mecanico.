@@ -1,4 +1,3 @@
-
 <?php
 require_once "../config/conexion.php";
 
@@ -18,7 +17,6 @@ if (!$servicio) {
     die("Servicio no encontrado.");
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,18 +37,18 @@ if (!$servicio) {
     <form action="actualizar.php" method="POST">
 
         <input type="hidden" name="id"
-               value="<?= htmlspecialchars($servicio['id_servicio']) ?>">
+               value="<?= htmlspecialchars((string)($servicio['id_servicio'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 
         <input type="text" name="nombre"
-               value="<?= htmlspecialchars($servicio['nombre']) ?>"
+               value="<?= htmlspecialchars((string)($servicio['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Nombre" maxlength="100" required>
 
         <textarea name="descripcion"
                   placeholder="Descripción"
-                  maxlength="250"><?= htmlspecialchars($servicio['descripcion'] ?? '') ?></textarea>
+                  maxlength="250"><?= htmlspecialchars((string)($servicio['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
 
         <input type="number" name="precio"
-               value="<?= htmlspecialchars($servicio['precio']) ?>"
+               value="<?= htmlspecialchars((string)($servicio['precio'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                placeholder="Precio" min="0.01" step="0.01" required>
 
         <button type="submit">Actualizar servicio</button>
