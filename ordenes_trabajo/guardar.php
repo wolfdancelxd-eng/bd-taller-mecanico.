@@ -1,22 +1,19 @@
-
 <?php
+ob_start();
 require_once "../config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $id_vehiculos = filter_input(
-        INPUT_POST, "id_vehiculos", FILTER_VALIDATE_INT
-    );
-
-    $fecha = trim($_POST["fecha"] ?? "");
-    $estado = trim($_POST["estado"] ?? "");
-    $descripcion = trim($_POST["descripcion"] ?? "");
+    $id_vehiculos = filter_input(INPUT_POST, "id_vehiculos", FILTER_VALIDATE_INT);
+    $fecha        = trim($_POST["fecha"] ?? "");
+    $estado       = trim($_POST["estado"] ?? "");
+    $descripcion  = trim($_POST["descripcion"] ?? "");
 
     if (!$id_vehiculos || $fecha === "" || $estado === "") {
         die("Completa los campos obligatorios.");
     }
 
-    // Convertir fecha para MariaDB
+    // Convertir fecha para TiDB / MySQL
     $fecha = str_replace("T", " ", $fecha);
 
     $sql = "INSERT INTO ordenes_trabajo
@@ -37,10 +34,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
 
     } catch (PDOException $e) {
+        error_log("Error al registrar la orden: " . $e->getMessage());
         die("Error al registrar la orden: " . $e->getMessage());
     }
 }
 
 header("Location: index.php");
 exit;
-?>
