@@ -1,15 +1,15 @@
-
 <?php
+ob_start();
 require_once "../config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
-    $nombres = trim($_POST["nombres"] ?? "");
+    $nombres   = trim($_POST["nombres"] ?? "");
     $apellidos = trim($_POST["apellidos"] ?? "");
-    $telefono = trim($_POST["telefono"] ?? "");
-    $correo = trim($_POST["correo"] ?? "");
+    $telefono  = trim($_POST["telefono"] ?? "");
+    $correo    = trim($_POST["correo"] ?? "");
 
     if (!$id || $nombres === "" || $apellidos === "") {
         die("Datos incorrectos.");
@@ -38,4 +38,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 header("Location: index.php");
 exit;
-?>
