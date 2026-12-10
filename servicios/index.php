@@ -1,11 +1,9 @@
-
 <?php
 require_once "../config/conexion.php";
 
 $sql = "SELECT * FROM servicios ORDER BY id_servicio DESC";
 $servicios = $conexion->query($sql)->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -55,13 +53,13 @@ $servicios = $conexion->query($sql)->fetchAll();
 
         <?php foreach ($servicios as $servicio): ?>
         <tr>
-            <td><?= htmlspecialchars($servicio['id_servicio']) ?></td>
-            <td><?= htmlspecialchars($servicio['nombre']) ?></td>
-            <td><?= htmlspecialchars($servicio['descripcion'] ?? '') ?></td>
-            <td>S/ <?= number_format((float)$servicio['precio'], 2) ?></td>
+            <td><?= htmlspecialchars((string)($servicio['id_servicio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($servicio['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string)($servicio['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+            <td>S/ <?= number_format((float)($servicio['precio'] ?? 0), 2) ?></td>
 
             <td>
-                <a href="editar.php?id=<?= $servicio['id_servicio'] ?>">
+                <a href="editar.php?id=<?= (int)$servicio['id_servicio'] ?>">
                     Editar
                 </a>
 
@@ -69,7 +67,7 @@ $servicios = $conexion->query($sql)->fetchAll();
                       onsubmit="return confirm('¿Eliminar este servicio?');">
 
                     <input type="hidden" name="id"
-                           value="<?= $servicio['id_servicio'] ?>">
+                           value="<?= (int)$servicio['id_servicio'] ?>">
 
                     <button type="submit">Eliminar</button>
                 </form>
